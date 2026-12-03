@@ -25,7 +25,7 @@ class sap::install::base {
   package { $sap::params::package_libstdcpp_devel:        ensure => installed; }
   package { $sap::params::package_tcsh:                   ensure => installed; }
   package { $sap::params::package_xorg_x11_utils:         ensure => installed; }
-  if $::operatingsystemmajrelease == '6' {
+  if $facts['os']['release']['major'] == '6' {
     package { $sap::params::package_compat_gcc_34:          ensure => installed; }
     package { $sap::params::package_pdksh:                  ensure => installed; }
   }
